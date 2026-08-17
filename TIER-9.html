@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V-Boost Tier-9 S3 — Skholiverse Ultra-HD Explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-light: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: #090d16;
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 1600px;
+    background: var(--card-bg);
+    border: 2px solid #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #ffffff;
+  }
+
+  svg { 
+    width: 100%; 
+    height: 100%; 
+    display: block; 
+    text-rendering: optimizeLegibility;
+    shape-rendering: geometricPrecision;
+  }
+
+  /* SVG TYPOGRAPHY */
+  .title { font-size: 26px; font-weight: 900; fill: var(--text-primary); letter-spacing: 0.5px; }
+  .sub { font-size: 19px; font-weight: 700; fill: var(--text-secondary); }
+  .brand-tag { font-size: 15px; font-weight: 800; fill: #2563eb; letter-spacing: 1px; }
+  .watermark { font-size: 64px; font-weight: 900; fill: #f1f5f9; letter-spacing: 4px; text-anchor: middle; opacity: 0.8; }
+
+  /* RINGS & CONNECTORS */
+  .ring { fill: none; stroke: #e2e8f0; stroke-width: 2.5; }
+  .conn-line { stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 4 4; }
+
+  /* NODE STYLES */
+  .pos-circle { 
+    fill: #ffffff; 
+    stroke: #e2e8f0; 
+    stroke-width: 2.5; 
+    filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.08)); 
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); 
+  }
+  .pos-circle.empty { fill: #f8fafc; stroke: #cbd5e1; }
+
+  .pos-circle.active-green { fill: #10b981; stroke: #047857; filter: drop-shadow(0px 0px 10px rgba(16, 185, 129, 0.7)); }
+  .pos-circle.active-blue { fill: #3b82f6; stroke: #1d4ed8; filter: drop-shadow(0px 0px 10px rgba(59, 130, 246, 0.7)); }
+  .pos-circle.active-half { stroke: #1d4ed8; filter: drop-shadow(0px 0px 10px rgba(59, 130, 246, 0.5)); }
+  .pos-circle.active-red { fill: #ef4444; stroke: #b91c1c; filter: drop-shadow(0px 0px 10px rgba(239, 68, 68, 0.7)); }
+
+  .node-logo { font-size: 20px; font-style: italic; font-weight: 900; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+  .node-num-text { font-size: 19px; font-weight: 900; fill: #475569; text-anchor: middle; dominant-baseline: central; }
+  
+  .pill-bg { fill: #0f172a; rx: 6px; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.15)); }
+  .pill-text { font-size: 13px; font-weight: 800; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+
+  .wheelSpin { animation: glowZoom 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+  @keyframes glowZoom {
+    0% { transform: scale(0.3); opacity: 0.1; }
+    50% { transform: scale(1.35); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  /* PANELS & BOXES */
+  .panel-card { fill: #f8fafc; stroke: var(--border-color); stroke-width: 2; rx: 16px; }
+  .card-header { font-size: 14px; font-weight: 900; letter-spacing: 0.2px; }
+  .card-value { font-size: 22px; font-weight: 900; }
+  .card-subtext { font-size: 13px; font-weight: 700; fill: #475569; }
+
+  /* FLYING COINS */
+  .coin-green { font-size: 16px; font-weight: 900; fill: #047857; filter: drop-shadow(0px 2px 4px rgba(4,120,87,0.4)); }
+  .coin-blue { font-size: 16px; font-weight: 900; fill: #1d4ed8; filter: drop-shadow(0px 2px 4px rgba(29,78,216,0.4)); }
+  .coin-red { font-size: 16px; font-weight: 900; fill: #b91c1c; filter: drop-shadow(0px 2px 4px rgba(185,28,28,0.4)); }
+
+  /* SUMMARY TABLE TYPOGRAPHY */
+  .summaryTitle { font-size: 15px; font-weight: 900; fill: var(--text-primary); letter-spacing: 0.2px; }
+  .tableHead { font-size: 12px; font-weight: 900; fill: #ffffff; text-transform: uppercase; letter-spacing: 0.2px; }
+  .tableCell { font-size: 13px; font-weight: 800; fill: #0f172a; }
+
+  /* BUTTON STYLES */
+  .btn-svg {
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-svg rect {
+    fill: #1e293b;
+    stroke: #475569;
+    stroke-width: 1.5;
+    rx: 8px;
+  }
+  .btn-svg text {
+    fill: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    text-anchor: middle;
+    dominant-baseline: central;
+    user-select: none;
+  }
+  .btn-svg:hover rect {
+    fill: #2563eb;
+    stroke: #3b82f6;
+  }
+  .btn-svg.accent rect {
+    fill: #059669;
+    stroke: #10b981;
+  }
+  .btn-svg.accent:hover rect {
+    fill: #047857;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+      
+      <!-- HEADER -->
+      <g id="headerZone">
+        <text x="790" y="38" class="title" text-anchor="middle">V-BOOST TIER-9 (12000 VGF) INCOME DISTRIBUTION PROCESS</text>
+        <text id="sceneTitle" x="790" y="68" class="sub" text-anchor="middle">Live Automated Income Distribution (S3 Model)</text>
+        <text x="790" y="92" class="brand-tag" text-anchor="middle">Created by : skholiverse.blogspot.com</text>
+      </g>
+
+      <text x="790" y="470" class="watermark">SKHOLIVERSE</text>
+
+      <!-- CENTER MATRIX GRAPHICS (Single Ring for S3) -->
+      <g id="matrixBackground" transform="translate(-10, 0)">
+        <circle cx="800" cy="450" r="180" class="ring"/>
+        <g id="connectors"></g>
+      </g>
+
+      <g id="positions" transform="translate(-10, 0)"></g>
+
+      <!-- ================= LEFT SIDE: 4 BOXES (Wallet, Auto Upgrade, Auto Recycle, Total) ================= -->
+      <g id="walletBox">
+        <rect x="20" y="160" width="424" height="95" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5" filter="drop-shadow(0px 6px 12px rgba(16,185,129,0.12))"/>
+        <text x="40" y="188" class="card-header" fill="#047857">WALLET</text>
+        <text id="walletValue" x="40" y="220" class="card-value" fill="#059669">0 VGF</text>
+        <text x="40" y="243" class="card-subtext">Line 1 (Position 1) (12000 × 0.5 = 6000 VGF)</text>
+      </g>
+
+      <g id="upgradeBox">
+        <rect x="20" y="265" width="424" height="95" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5" filter="drop-shadow(0px 6px 12px rgba(37,99,235,0.12))"/>
+        <text x="40" y="293" class="card-header" fill="#1d4ed8">AUTO UPGRADE</text>
+        <text id="upgradeValue" x="40" y="325" class="card-value" fill="#2563eb">0 VGF</text>
+        <text x="40" y="348" class="card-subtext">Line 1 (Pos 1 & 2) (6000 + 12000 = 18000 VGF)</text>
+      </g>
+
+      <g id="recycleBox">
+        <rect x="20" y="370" width="424" height="95" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2.5" filter="drop-shadow(0px 6px 12px rgba(239,68,68,0.12))"/>
+        <text x="40" y="398" class="card-header" fill="#b91c1c">AUTO RECYCLE / REINVEST</text>
+        <text id="recycleValue" x="40" y="430" class="card-value" fill="#ef4444">0 VGF</text>
+        <text x="40" y="453" class="card-subtext">Line 1 (Position 3) (12000 × 1 = 12000 VGF)</text>
+      </g>
+
+      <g id="totalBox">
+        <rect x="20" y="475" width="424" height="105" rx="14" fill="#fffbe1" stroke="#d97706" stroke-width="2.5" filter="drop-shadow(0px 8px 16px rgba(217,119,6,0.18))"/>
+        <text id="totalHeader" x="40" y="505" class="card-header" fill="#b45309">🏆 TOTAL INCOME GENERATED</text>
+        <text id="totalValue" x="40" y="538" class="card-value" fill="#d97706">0 VGF</text>
+        <text x="40" y="563" class="card-subtext">Wallet + Auto Upgrade Combined Payouts</text>
+      </g>
+
+      <!-- ================= RIGHT SIDE: SUMMARY TABLE MATCHING TIER-9 SPEC ================= -->
+      <g id="summary">
+        <rect x="1080" y="140" width="500" height="340" class="panel-card"/>
+        <text x="1330" y="170" class="summaryTitle" text-anchor="middle">TIER-9 S3 INCOME DISTRIBUTION TABLE</text>
+        
+        <g transform="translate(1095, 185)">
+          <!-- Table Header -->
+          <rect x="0" y="0" width="470" height="30" rx="6" fill="#0f172a"/>
+          <text x="30" y="19" class="tableHead" text-anchor="middle">LINE</text>
+          <text x="85" y="19" class="tableHead" text-anchor="middle">%</text>
+          <text x="160" y="19" class="tableHead" text-anchor="middle">POSITIONS</text>
+          <text x="285" y="19" class="tableHead" text-anchor="middle">PAYOUT</text>
+          <text x="405" y="19" class="tableHead" text-anchor="middle">DESTINATION</text>
+
+          <!-- Row 1 -->
+          <text x="30" y="60" class="tableCell" text-anchor="middle">1st</text>
+          <text x="85" y="60" class="tableCell" text-anchor="middle">50%</text>
+          <text x="160" y="60" class="tableCell" text-anchor="middle">1 🟢</text>
+          <text x="285" y="60" class="tableCell" text-anchor="middle">12000 × 0.5 = 6000</text>
+          <text x="405" y="60" class="tableCell" fill="#059669" text-anchor="middle">Wallet</text>
+
+          <!-- Row 2 -->
+          <text x="30" y="120" class="tableCell" text-anchor="middle">1st</text>
+          <text x="85" y="120" class="tableCell" text-anchor="middle">50%</text>
+          <text x="160" y="120" class="tableCell" text-anchor="middle">1 🔵</text>
+          <text x="285" y="120" class="tableCell" text-anchor="middle">12000 × 0.5 = 6000</text>
+          <text x="405" y="120" class="tableCell" fill="#2563eb" text-anchor="middle">Auto Upgrade</text>
+
+          <!-- Row 3 -->
+          <text x="30" y="180" class="tableCell" text-anchor="middle">1st</text>
+          <text x="85" y="180" class="tableCell" text-anchor="middle">100%</text>
+          <text x="160" y="180" class="tableCell" text-anchor="middle">2 🔵</text>
+          <text x="285" y="180" class="tableCell" text-anchor="middle">12000 × 1 = 12000</text>
+          <text x="405" y="180" class="tableCell" fill="#2563eb" text-anchor="middle">Auto Upgrade</text>
+
+          <!-- Row 4 -->
+          <text x="30" y="240" class="tableCell" text-anchor="middle">1st</text>
+          <text x="85" y="240" class="tableCell" text-anchor="middle">100%</text>
+          <text x="160" y="240" class="tableCell" text-anchor="middle">3 🔴</text>
+          <text x="285" y="240" class="tableCell" text-anchor="middle">12000 × 1 = 12000</text>
+          <text x="405" y="240" class="tableCell" fill="#ef4444" text-anchor="middle">Recycle</text>
+        </g>
+      </g>
+
+      <!-- ================= CONTROL BUTTONS BOX ================= -->
+      <g id="controlGroup" transform="translate(1080, 500)">
+        <rect x="0" y="0" width="500" height="155" class="panel-card"/>
+        <text x="250" y="26" class="summaryTitle" text-anchor="middle">ANIMATION CONTROLS</text>
+
+        <!-- PAUSE / PLAY BUTTON -->
+        <g id="btnPlayPause" class="btn-svg accent" transform="translate(24, 38)">
+          <rect width="452" height="32"/>
+          <text id="txtPlayPause" x="226" y="16">⏸ Pause</text>
+        </g>
+
+        <!-- NEXT STEP BUTTON -->
+        <g id="btnNextStep" class="btn-svg" transform="translate(24, 76)">
+          <rect width="452" height="32"/>
+          <text x="226" y="16">⏭ Next Step</text>
+        </g>
+
+        <!-- RESET BUTTON -->
+        <g id="btnReset" class="btn-svg" transform="translate(24, 114)">
+          <rect width="452" height="32"/>
+          <text x="226" y="16">🔄 Reset</text>
+        </g>
+      </g>
+
+    </svg>
+  </div>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const positions=document.getElementById("positions");
+const connectors=document.getElementById("connectors");
+
+const walletValue=document.getElementById("walletValue");
+const upgradeValue=document.getElementById("upgradeValue");
+const recycleValue=document.getElementById("recycleValue");
+const totalHeader=document.getElementById("totalHeader");
+const totalValue=document.getElementById("totalValue");
+const sceneTitle=document.getElementById("sceneTitle");
+
+const btnPlayPause=document.getElementById("btnPlayPause");
+const txtPlayPause=document.getElementById("txtPlayPause");
+const btnNextStep=document.getElementById("btnNextStep");
+const btnReset=document.getElementById("btnReset");
+
+let timers=[], isPaused=false, currentStep=0;
+let valWallet=0, valUpgrade=0, valRecycle=0, valTotal=0;
+
+const cx=800, cy=450;
+const radius=180;
+
+const data=[
+ {n:1, ang:-40, lbl:'Line 1'},
+ {n:2, ang:180, lbl:'Line 1'},
+ {n:3, ang:60,  lbl:'Line 1'}
+];
+
+function xy(a){
+ const rad=a*Math.PI/180;
+ return [cx+radius*Math.cos(rad), cy+radius*Math.sin(rad)];
+}
+
+function build(){
+ positions.innerHTML="";
+ connectors.innerHTML="";
+
+ const gYou=document.createElementNS(NS,"g");
+ gYou.setAttribute("style", `transform-origin: ${cx}px ${cy}px;`);
+ const cYou=document.createElementNS(NS,"circle");
+ cYou.setAttribute("cx",cx);cYou.setAttribute("cy",cy);cYou.setAttribute("r",26);
+ cYou.setAttribute("class","pos-circle");
+ cYou.style.fill = "#64748b";
+ const tYouLogo=document.createElementNS(NS,"text");
+ tYouLogo.setAttribute("x",cx);tYouLogo.setAttribute("y",cy-3);tYouLogo.setAttribute("class","node-logo");
+ tYouLogo.textContent='You';
+
+ const pBgYou=document.createElementNS(NS,"rect");
+ pBgYou.setAttribute("x",cx-24);pBgYou.setAttribute("y",cy+28);pBgYou.setAttribute("width",48);pBgYou.setAttribute("height",18);
+ pBgYou.setAttribute("class","pill-bg");
+ const pTxtYou=document.createElementNS(NS,"text");
+ pTxtYou.setAttribute("x",cx);pTxtYou.setAttribute("y",cy+37);pTxtYou.setAttribute("class","pill-text");
+ pTxtYou.textContent='Center';
+ gYou.append(cYou,tYouLogo,pBgYou,pTxtYou);
+ positions.append(gYou);
+
+ data.forEach(d=>{
+  const [x,y] = xy(d.ang);
+  
+  const line=document.createElementNS(NS,"line");
+  line.setAttribute("x1",cx);line.setAttribute("y1",cy);line.setAttribute("x2",x);line.setAttribute("y2",y);
+  line.setAttribute("class","conn-line");
+  connectors.append(line);
+
+  const g=document.createElementNS(NS,"g");
+  g.setAttribute("style", `transform-origin: ${x}px ${y}px;`);
+  g.dataset.n=d.n;
+
+  const c=document.createElementNS(NS,"circle");
+  c.setAttribute("cx",x);c.setAttribute("cy",y);c.setAttribute("r",22);
+  c.setAttribute("class","pos-circle empty");
+
+  const numText = document.createElementNS(NS, "text");
+  numText.setAttribute("x", x); numText.setAttribute("y", y);
+  numText.setAttribute("class", "node-num-text");
+  numText.textContent = d.n;
+
+  const logoText = document.createElementNS(NS, "text");
+  logoText.setAttribute("x", x); logoText.setAttribute("y", y-2);
+  logoText.setAttribute("class", "node-logo"); logoText.setAttribute("opacity", "0");
+  logoText.textContent = d.n === 1 ? "1/2" : "B";
+
+  const pillBg=document.createElementNS(NS,"rect");
+  pillBg.setAttribute("x",x-28);pillBg.setAttribute("y",y+24);pillBg.setAttribute("width",56);pillBg.setAttribute("height",18);
+  pillBg.setAttribute("class","pill-bg");
+  const pillTxt=document.createElementNS(NS,"text");
+  pillTxt.setAttribute("x",x);pillTxt.setAttribute("y",y+33);pillTxt.setAttribute("class","pill-text");
+  pillTxt.textContent=d.lbl;
+
+  g.append(c,numText,logoText,pillBg,pillTxt);
+  positions.append(g);
+ });
+}
+
+function posGroup(n){return document.querySelector(`g[data-n="${n}"]`)}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function wait(ms,fn){
+ const t=setTimeout(()=>{ if(!isPaused) fn(); }, ms);
+ timers.push(t);
+}
+
+function fill(n){
+ const g=posGroup(n); if(!g) return;
+ const c=g.querySelector('circle');
+ const numText=g.querySelector('text.node-num-text');
+ const logoText=g.querySelector('text.node-logo');
+
+ if(n === 1) {
+    // Half Green, Half Blue effect or styling for Pos 1 split
+    c.setAttribute("class", "pos-circle active-half");
+    c.style.fill = "url(#splitGrad)";
+    if(logoText) logoText.textContent = "½";
+    if(numText) numText.setAttribute("opacity", "0");
+    if(logoText) logoText.setAttribute("opacity", "1");
+
+    g.classList.add("wheelSpin");
+    setTimeout(() => g.classList.remove("wheelSpin"), 800);
+
+    const d=data[0];
+    const p=xy(d.ang);
+
+    // Send coin 1 to Wallet
+    token("🟢 6000 VGF", p[0]-10, p[1], 200, 210, "coin-green", 1100, ()=>{
+       valWallet += 6000;
+       walletValue.textContent = `${valWallet} VGF`;
+       valTotal += 6000;
+       totalValue.textContent = `${valTotal} VGF`;
+    });
+
+    // Send coin 2 to Auto Upgrade
+    token("🔵 6000 VGF", p[0]-10, p[1], 200, 315, "coin-blue", 1100, ()=>{
+       valUpgrade += 6000;
+       upgradeValue.textContent = `${valUpgrade} VGF`;
+       valTotal += 6000;
+       totalValue.textContent = `${valTotal} VGF`;
+    });
+
+ } else if(n === 2) {
+    c.setAttribute("class", "pos-circle active-blue");
+    if(numText) numText.setAttribute("opacity", "0");
+    if(logoText) { logoText.textContent = "B"; logoText.setAttribute("opacity", "1"); }
+
+    g.classList.add("wheelSpin");
+    setTimeout(() => g.classList.remove("wheelSpin"), 800);
+
+    const d=data[1];
+    const p=xy(d.ang);
+
+    token("🔵 12000 VGF", p[0]-10, p[1], 200, 315, "coin-blue", 1100, ()=>{
+       valUpgrade += 12000;
+       upgradeValue.textContent = `${valUpgrade} VGF`;
+       valTotal += 12000;
+       totalValue.textContent = `${valTotal} VGF`;
+    });
+ } else if(n === 3) {
+    c.setAttribute("class", "pos-circle active-red");
+    if(numText) numText.setAttribute("opacity", "0");
+    if(logoText) { logoText.textContent = "R"; logoText.setAttribute("opacity", "1"); }
+
+    g.classList.add("wheelSpin");
+    setTimeout(() => g.classList.remove("wheelSpin"), 800);
+
+    const d=data[2];
+    const p=xy(d.ang);
+
+    token("🔴 12000 VGF", p[0]-10, p[1], 200, 420, "coin-red", 1100, ()=>{
+       valRecycle += 12000;
+       recycleValue.textContent = `${valRecycle} VGF`;
+    });
+ }
+}
+
+function token(text,x1,y1,x2,y2,cls="coin-green",dur=1000, onComplete=null){
+ const t=document.createElementNS(NS,"text");
+ t.setAttribute("x",x1);t.setAttribute("y",y1);t.setAttribute("class",cls);
+ t.textContent=text;document.getElementById("scene").appendChild(t);
+ const start=performance.now();
+ function anim(now){
+  const p=Math.min((now-start)/dur,1), e=1-Math.pow(1-p,3);
+  t.setAttribute("x",x1+(x2-x1)*e);t.setAttribute("y",y1+(y2-y1)*e);
+  if(p<1) requestAnimationFrame(anim);
+  else {
+    t.remove();
+    if(onComplete) onComplete();
+  }
+ }
+ requestAnimationFrame(anim);
+}
+
+function reset(){
+ clearTimers(); currentStep = 0;
+ build();
+ valWallet=0; valUpgrade=0; valRecycle=0; valTotal=0;
+ walletValue.textContent="0 VGF"; upgradeValue.textContent="0 VGF"; recycleValue.textContent="0 VGF"; totalValue.textContent="0 VGF";
+ totalHeader.textContent="🏆 TOTAL INCOME GENERATED";
+ sceneTitle.textContent="Live Income Distribution (S3 Model)";
+}
+
+const steps = [
+ function sceneSlot1(){
+  currentStep = 1;
+  totalHeader.textContent="🏆 TOTAL INCOME GENERATED";
+  sceneTitle.textContent="1st Line (50% Wallet / 50% Upgrade) — Position 1 (Half Green / Half Blue)";
+  fill(1);
+ },
+ function sceneSlot2(){
+  currentStep = 2;
+  totalHeader.textContent="🏆 TOTAL INCOME GENERATED";
+  sceneTitle.textContent="1st Line (100%) — Position 2 (Blue) → Auto Upgrade (12000 VGF)";
+  fill(2);
+ },
+ function sceneSlot3(){
+  currentStep = 3;
+  sceneTitle.textContent="1st Line (100%) — Position 3 (Red) → Auto Recycle / Reinvest (12000 VGF)";
+  fill(3);
+  wait(1500, ()=>{
+     totalHeader.textContent="🏆 TOTAL INCOME PER CYCLE";
+  });
+  wait(3000, ()=>{
+     build();
+     sceneTitle.textContent="Matrix Recycled Successfully → Ready for Next Cycle";
+  });
+ }
+];
+
+function playNextStep(){
+ if(currentStep < steps.length){
+  steps[currentStep]();
+ } else {
+  reset();
+  steps[0]();
+ }
+}
+
+function playSequence(){
+ reset();
+ let t=300;
+ wait(t, steps[0]); t+=2500;
+ wait(t, steps[1]); t+=2500;
+ wait(t, steps[2]); t+=4000;
+ wait(t, playSequence);
+}
+
+btnPlayPause.addEventListener("click", () => {
+ isPaused = !isPaused;
+ txtPlayPause.textContent = isPaused ? "▶ Play" : "⏸ Pause";
+ btnPlayPause.classList.toggle("accent", !isPaused);
+});
+
+btnNextStep.addEventListener("click", () => {
+ clearTimers();
+ isPaused = false;
+ txtPlayPause.textContent = "⏸ Pause";
+ btnPlayPause.classList.add("accent");
+ playNextStep();
+});
+
+btnReset.addEventListener("click", () => {
+ isPaused = false;
+ txtPlayPause.textContent = "⏸ Pause";
+ btnPlayPause.classList.add("accent");
+ playSequence();
+});
+
+// Inject gradient definition for half green / half blue node fill
+const svgEl = document.getElementById("scene");
+const defs = document.createElementNS(NS, "defs");
+defs.innerHTML = `
+  <linearGradient id="splitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="50%" stop-color="#10b981" />
+    <stop offset="50%" stop-color="#3b82f6" />
+  </linearGradient>
+`;
+svgEl.prepend(defs);
+
+build();
+playSequence();
+</script>
+
+</body>
+</html>
